@@ -1,4 +1,4 @@
-#### 功能介绍
+## 功能介绍
 
 1. 模拟分组，每个分组可以配置多个请求链接，支持配置代理地址
 2. 模拟请求预览，支持URL参数，请求参数，请求头信息、请求体等预览和保存
@@ -29,3 +29,45 @@
 15. 除了H2数据库，增加MySQL数据库支持
 16. 支持通过内置函数，实现解密请求或加密响应
 
+## Docker支持
+
+已发布到`docker`服务，地址：https://hub.docker.com/r/fugary/simple-boot-mock-server
+
+### `Docker`运行
+
+`docker`运行相对比较简单，只要已经安装好`docker`，直接使用命令就可以自动拉去镜像并运行了
+
+```sh
+docker run -p 9086:9086 fugary/simple-boot-mock-server:latest
+```
+
+>docker run -p 9086:9086 fugary/simple-boot-mock-server:latest
+>Unable to find image 'fugary/simple-boot-mock-server:latest' locally
+>latest: Pulling from fugary/simple-boot-mock-server
+>f7dab3ab2d6e: Already exists
+>fca324c253e8: Already exists
+>108280b9f610: Already exists
+>8a2821847d87: Pull complete
+>Digest: sha256:9ab82f00b9e778aea28024c87687d81086173e39a59d72bb5a0a33d78a9d441c
+>Status: Downloaded newer image for fugary/simple-boot-mock-server:latest
+
+启动后可以通过：http://localhost:9086 访问，账号：`admin/12345678`和`mock/mock`，可以自行增减用户和修改密码。
+
+**注意：mock服务链接没有安全性控制，属于公开链接**
+
+### Docker环境变量
+
+服务有不少环境变量可以配置，支持配置成`MySQL`
+
+| 环境变量名           | 默认值          | 说明                                                         |
+| -------------------- | --------------- | ------------------------------------------------------------ |
+| MOCK_DB_TYPE         | h2              | 数据库类型，支持：h2、mysql                                  |
+| MOCK_DB_USERNAME     | root            | 数据库用户名（h2/mysql共用）                                 |
+| MOCK_DB_PASSWORD     | 123456/12345678 | 数据库密码（h2/mysql共用）                                   |
+| MOCK_DB_H2_CONSOLE   | false           | 是否开启h2数据库的控制台                                     |
+| MOCK_DB_POOL_SIZE    | 5               | 连接池大小                                                   |
+| MOCK_DB_DATA_DIR     | /data           | h2的数据目录                                                 |
+| MOCK_DB_MYSQL_SERVER | localhost       | MySQL服务器地址（MOCK_DB_TYPE=mysql时有效）                  |
+| MOCK_DB_MYSQL_PORT   | 3306            | MySQL端口（MOCK_DB_TYPE=mysql时有效）                        |
+| MOCK_DB_MYSQL_DBNAME | mock-db         | MySQL数据库名（MOCK_DB_TYPE=mysql时有效）<br />需要自行先建立数据库 |
+| MOCK_LOG_DIR         | logs            | 日志目录                                                     |
