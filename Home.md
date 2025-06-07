@@ -35,7 +35,9 @@
 
 https://github.com/fugary/simple-boot-mock-server/releases/
 
-### 结构介绍
+### 本地运行
+
+**本地运行依赖jdk环境。**
 
 目录结构：
 
@@ -48,6 +50,18 @@ https://github.com/fugary/simple-boot-mock-server/releases/
 /bin——start.bat和start.sh启动文件
 
 /logs——日志输出目录（运行后产生）
+
+Linux/MacOS运行：
+
+```sh
+./bin/start.sh
+```
+
+Windows运行：
+
+```bat
+start.bat
+```
 
 ### Docker运行
 
