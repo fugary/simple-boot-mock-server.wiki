@@ -29,11 +29,31 @@
 15. 除了H2数据库，增加MySQL数据库支持
 16. 支持通过内置函数，实现解密请求或加密响应
 
-## Docker支持
+## 运行介绍
+
+从最新`releases`地址下载之后，解压后点击`start.bat`即可基于文件数据库`H2`运行，自动产生数据库文件，下载地址：
+
+https://github.com/fugary/simple-boot-mock-server/releases/
+
+### 结构介绍
+
+目录结构：
+
+/xxxx.jar——可执行jar，可用`java -jar`命令启动，也可以直接用start.bat启动
+
+/data——H2数据库文件（运行后产生），可以支持配置MySQL数据
+
+/config——`application.yml`配置文件
+
+/bin——start.bat和start.sh启动文件
+
+/logs——日志输出目录（运行后产生）
+
+### Docker运行
 
 已发布到`docker`服务，地址：https://hub.docker.com/r/fugary/simple-boot-mock-server
 
-### `Docker`运行
+#### `Docker`运行
 
 `docker`运行相对比较简单，只要已经安装好`docker`，直接使用命令就可以自动拉去镜像并运行了
 
@@ -55,7 +75,7 @@ docker run -p 9086:9086 fugary/simple-boot-mock-server:latest
 
 **注意：mock服务链接没有安全性控制，属于公开链接**
 
-### Docker环境变量
+#### Docker环境变量
 
 服务有不少环境变量可以配置，支持配置成`MySQL`
 
