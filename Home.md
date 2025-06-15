@@ -105,3 +105,5 @@ docker run -p 9086:9086 fugary/simple-boot-mock-server:latest
 | MOCK_DB_MYSQL_PORT   | 3306            | MySQL端口（MOCK_DB_TYPE=mysql时有效）                        |
 | MOCK_DB_MYSQL_DBNAME | mock-db         | MySQL数据库名（MOCK_DB_TYPE=mysql时有效）<br />需要自行先建立数据库 |
 | MOCK_LOG_DIR         | logs            | 日志目录                                                     |
+| MOCK_LOG_ENABLED     | true            | 日志表记录是否开启                                             |
+| MOCK_FETCH_ENABLED   | false           | 是否可以使用fetch函数                                    |
