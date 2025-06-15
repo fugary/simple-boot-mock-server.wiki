@@ -16,12 +16,12 @@
    2. 配置Status Code为302
 9. 支持作为反向代理，代理`URL`地址，可以只`mock`部分请求，其他请求发送给代理`url`地址获取响应
 10. 除了支持`URL`路径和请求方法匹配，新增支持匹配表达式，可以根据`request`内容匹配请求
-   1. `request.body`——`body`内容对象（仅`json`时会解析成对象）
-   2. `request.bodyStr`——`body`内容字符串
-   3. `request.headers`——头信息对象
-   4. `request.parameters`——请求参数对象
-   5. `request.pathParameters`——路径参数对象
-   6. `request.params`——路径参数和请求合并对象
+    1. `request.body`——`body`内容对象（仅`json`时会解析成对象）
+    2. `request.bodyStr`——`body`内容字符串
+    3. `request.headers`——头信息对象
+    4. `request.parameters`——请求参数对象
+    5. `request.pathParameters`——路径参数对象
+    6. `request.params`——路径参数和请求合并对象
 11. 支持匹配表达式测试功能，方便测试表达式是否正确
 12. 增加响应延迟，可以模拟延迟一段时间才响应数据
 13. 支持简单用户管理，默认账号：`admin/12345678`和`mock/mock`两个用户，支持修改密码，使用`SHA256`加密算法
